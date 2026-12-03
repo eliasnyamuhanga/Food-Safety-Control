@@ -1,0 +1,60 @@
+# ---------------------------------------------------------------------------
+# Food Safety Control - Docker Compose deployment
+# Production URL: http://<host>:8015  (internal app port 8000)
+# The database is intentionally NOT published to the host.
+# ---------------------------------------------------------------------------
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-foodsafety}
+      POSTGRES_USER: ${POSTGRES_USER:-foodsafety}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - foodsafety_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://foodsafety:change-this-database-password@db:5432/foodsafety}
+      AUTO_CREATE_TABLES: "false"
+      RUN_MIGRATIONS: "true"
+      ENVIRONMENT: ${ENVIRONMENT:-production}
+    ports:
+      - "8015:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "healthcheck.py"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  foodsafety_pgdata:

@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply m-0 min-h-screen bg-[#F4F7FA] font-sans text-navy-950;
+}
+
+::selection {
+  background: #a7f3d3;
+  color: #071b30;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #c3d5e5 transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #c3d5e5;
+  border-radius: 999px;
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-navy-100/90 bg-white shadow-card;
+  }
+
+  .card-hover {
+    @apply transition duration-200 hover:-translate-y-0.5 hover:border-mint-200 hover:shadow-elevated;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-mint-500 text-white shadow-sm hover:bg-mint-600 focus:ring-mint-400;
+  }
+
+  .btn-secondary {
+    @apply btn border border-navy-200 bg-white text-navy-800 hover:border-navy-300 hover:bg-navy-50 focus:ring-navy-300;
+  }
+
+  .btn-ghost {
+    @apply btn bg-transparent text-navy-700 hover:bg-navy-50 focus:ring-navy-200;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700 focus:ring-red-400;
+  }
+
+  .btn-sm {
+    @apply rounded-lg px-3 py-1.5 text-xs;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-navy-200 bg-white px-3.5 py-2.5 text-sm text-navy-900 shadow-sm outline-none transition placeholder:text-navy-300 focus:border-mint-500 focus:ring-4 focus:ring-mint-500/10 disabled:bg-navy-50 disabled:text-navy-400;
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-navy-600;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold leading-none;
+  }
+
+  .table-wrap {
+    @apply overflow-x-auto;
+  }
+
+  .data-table {
+    @apply w-full min-w-[680px] text-left text-sm;
+  }
+
+  .data-table thead {
+    @apply border-b border-navy-100 bg-navy-50/60 text-[11px] uppercase tracking-wider text-navy-500;
+  }
+
+  .data-table th {
+    @apply px-4 py-3 font-semibold;
+  }
+
+  .data-table td {
+    @apply border-b border-navy-50 px-4 py-3.5 align-middle text-navy-700;
+  }
+
+  .data-table tbody tr {
+    @apply transition hover:bg-navy-50/40;
+  }
+
+  .sidebar-link {
+    @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-navy-200 transition hover:bg-white/[0.07] hover:text-white;
+  }
+
+  .sidebar-link-active {
+    @apply bg-mint-500/15 text-white ring-1 ring-inset ring-mint-400/20;
+  }
+
+  .section-label {
+    @apply px-3 text-[10px] font-bold uppercase tracking-[0.18em] text-navy-400;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-navy-100;
+  }
+
+  .safety-note {
+    @apply rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900;
+  }
+
+  .glass {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .bg-radial-mint {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 38%),
+      radial-gradient(circle at 80% 10%, rgba(56, 189, 248, 0.1), transparent 33%);
+  }
+
+  .animate-delay-100 {
+    animation-delay: 100ms;
+  }
+
+  .animate-delay-200 {
+    animation-delay: 200ms;
+  }
+
+  .animate-delay-300 {
+    animation-delay: 300ms;
+  }
+}
+
+.recharts-default-tooltip {
+  border-radius: 12px !important;
+  border: 1px solid #e2ebf3 !important;
+  box-shadow: 0 18px 45px -20px rgba(15, 41, 66, 0.3) !important;
+  font-size: 12px !important;
+}
+
+.recharts-cartesian-axis-tick-value {
+  fill: #648eaf;
+  font-size: 11px;
+}
